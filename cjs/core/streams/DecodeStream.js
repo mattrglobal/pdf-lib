@@ -16,6 +16,11 @@ var Stream_1 = tslib_1.__importDefault(require("./Stream"));
 // buffer.
 var emptyBuffer = new Uint8Array(0);
 /**
+ * Maximum allowed decoded buffer size (100 MB).
+ * Prevents decompression bomb attacks from consuming unbounded memory.
+ */
+var MAX_DECODED_SIZE = 100 * 1024 * 1024;
+/**
  * Super class for the decoding streams
  */
 var DecodeStream = /** @class */ (function () {
@@ -29,6 +34,9 @@ var DecodeStream = /** @class */ (function () {
             // Compute the first power of two that is as big as maybeMinBufferLength.
             while (this.minBufferLength < maybeMinBufferLength) {
                 this.minBufferLength *= 2;
+            }
+            if (this.minBufferLength > MAX_DECODED_SIZE) {
+                this.minBufferLength = MAX_DECODED_SIZE;
             }
         }
     }
@@ -135,9 +143,15 @@ var DecodeStream = /** @class */ (function () {
         if (requested <= buffer.byteLength) {
             return buffer;
         }
+        if (requested > MAX_DECODED_SIZE) {
+            throw new errors_1.DecompressionBombError(requested, MAX_DECODED_SIZE);
+        }
         var size = this.minBufferLength;
         while (size < requested) {
             size *= 2;
+        }
+        if (size > MAX_DECODED_SIZE) {
+            size = MAX_DECODED_SIZE;
         }
         var buffer2 = new Uint8Array(size);
         buffer2.set(buffer);

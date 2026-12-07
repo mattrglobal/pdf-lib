@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.MissingKeywordError = exports.MissingPDFHeaderError = exports.StalledParserError = exports.UnbalancedParenthesisError = exports.PDFStreamParsingError = exports.PDFInvalidObjectParsingError = exports.PDFObjectParsingError = exports.NextByteAssertionError = exports.PDFParsingError = exports.NumberParsingError = exports.MissingTfOperatorError = exports.MissingDAEntryError = exports.MultiSelectValueError = exports.InvalidAcroFieldValueError = exports.IndexOutOfBoundsError = exports.CorruptPageTreeError = exports.InvalidTargetIndexError = exports.InvalidPDFDateStringError = exports.PDFArrayIsNotRectangleError = exports.PageEmbeddingMismatchedContextError = exports.UnrecognizedStreamTypeError = exports.MissingPageContentsEmbeddingError = exports.MissingCatalogError = exports.ReparseError = exports.UnsupportedEncodingError = exports.UnexpectedObjectTypeError = exports.PrivateConstructorError = exports.MethodNotImplementedError = void 0;
+exports.MissingKeywordError = exports.MissingPDFHeaderError = exports.StalledParserError = exports.DecompressionBombError = exports.UnbalancedParenthesisError =exports.PDFStreamParsingError = exports.PDFInvalidObjectParsingError = exports.PDFObjectParsingError = exports.NextByteAssertionError = exports.PDFParsingError = exports.NumberParsingError = exports.MissingTfOperatorError = exports.MissingDAEntryError = exports.MultiSelectValueError = exports.InvalidAcroFieldValueError = exports.IndexOutOfBoundsError = exports.CorruptPageTreeError = exports.InvalidTargetIndexError = exports.InvalidPDFDateStringError = exports.PDFArrayIsNotRectangleError = exports.PageEmbeddingMismatchedContextError = exports.UnrecognizedStreamTypeError = exports.MissingPageContentsEmbeddingError = exports.MissingCatalogError = exports.ReparseError = exports.UnsupportedEncodingError = exports.UnexpectedObjectTypeError = exports.PrivateConstructorError = exports.MethodNotImplementedError = void 0;
 var tslib_1 = require("tslib");
 var utils_1 = require("../utils");
 var MethodNotImplementedError = /** @class */ (function (_super) {
@@ -287,6 +287,17 @@ var UnbalancedParenthesisError = /** @class */ (function (_super) {
     return UnbalancedParenthesisError;
 }(PDFParsingError));
 exports.UnbalancedParenthesisError = UnbalancedParenthesisError;
+var DecompressionBombError = /** @class */ (function (_super) {
+    tslib_1.__extends(DecompressionBombError, _super);
+    function DecompressionBombError(requested, maxSize) {
+        var _this = this;
+        var msg = "Decompression bomb detected: requested buffer size " + requested + " exceeds maximum allowed size " + maxSize;
+        _this = _super.call(this, msg) || this;
+        return _this;
+    }
+    return DecompressionBombError;
+}(Error));
+exports.DecompressionBombError = DecompressionBombError;
 var StalledParserError = /** @class */ (function (_super) {
     tslib_1.__extends(StalledParserError, _super);
     function StalledParserError(pos) {
