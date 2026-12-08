@@ -80,6 +80,9 @@ export declare class PDFStreamParsingError extends PDFParsingError {
 export declare class UnbalancedParenthesisError extends PDFParsingError {
     constructor(pos: Position);
 }
+export declare class DecompressionBombError extends Error {
+    constructor(requested: number, maxSize: number);
+}
 export declare class StalledParserError extends PDFParsingError {
     constructor(pos: Position);
 }
